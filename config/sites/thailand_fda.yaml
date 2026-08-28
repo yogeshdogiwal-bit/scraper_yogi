@@ -1,0 +1,64 @@
+site:
+  name: thailand_fda
+
+  search_url: "https://porta.fda.moph.go.th/fda_search_center_new/?op=kwssl&lang=1&skin=s&db=Main&ww=Food%20products"
+
+
+search:
+  search_results_container:
+    - "table"
+    - "table:has(tr)"
+    - "table tbody"
+
+  result_links:
+    - "table tr button"
+    - "table tbody tr button"
+    - "table button"
+
+  search_input:
+    - "#in_label"
+    - 'input[placeholder*="Search for product information"]'
+    - 'input[type="search"]'
+
+  search_button:
+    - 'button:has-text("ค้นหา")'
+    - 'input[type="submit"]'
+    - 'button[type="submit"]'
+
+
+product:
+  main_content:
+    - "body"
+    - "main"
+    - "table"
+
+  title:
+    - 'tr:has-text("ชื่อผลิตภัณฑ์(EN)") td:last-child'
+    - 'tr:has-text("ชื่อผลิตภัณฑ์(EN)") td:nth-child(2)'
+    - 'text=ชื่อผลิตภัณฑ์(EN)'
+
+  published_date:
+    - 'tr:has-text("วันที่เผยแพร่") td:last-child'
+    - 'tr:has-text("วันที่ประกาศ") td:last-child'
+    - 'tr:has-text("Published Date") td:last-child'
+
+
+pagination:
+  next:
+    - "button.p-paginator-next"
+    - 'button[aria-label*="next" i]'
+    - 'button:has-text("ถัดไป")'
+
+  current_page:
+    - "button.p-paginator-page-selected"
+    - '[aria-current="page"]'
+    - ".p-paginator-page.p-highlight"
+
+
+date:
+  available: false
+  format: null
+
+
+auth:
+  required: false
